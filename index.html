@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kiruba M. — M.Sc. Computer Science portfolio showcasing IT skills and projects.">
+  <title>Kiruba M. | IT Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #121a2d; --panel2: #17223a; --text: #eef3ff;
+      --muted: #a8b4ca; --accent: #73a7ff; --accent2: #8ce0cf;
+      --line: rgba(255,255,255,.10); --shadow: 0 18px 55px rgba(0,0,0,.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    section, .hero { scroll-margin-top: 90px; }
+    body { margin: 0; background: radial-gradient(circle at 80% 0%, #1a2b50 0, transparent 34%), var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px); background: rgba(11,16,32,.82); border-bottom: 1px solid var(--line); }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .3px; font-size: 1.1rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 22px; flex-wrap: wrap; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--text); }
+    .hero { padding: 92px 0 76px; display: grid; grid-template-columns: 1.45fr .75fr; gap: 42px; align-items: center; }
+    .eyebrow { color: var(--accent2); text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: 800; }
+    h1 { font-size: clamp(2.7rem, 6vw, 4.7rem); line-height: 1.05; margin: 14px 0 18px; letter-spacing: -2px; }
+    h1 span { color: var(--accent); }
+    .lead { color: var(--muted); font-size: 1.1rem; max-width: 650px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; font-weight: 700; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { background: var(--accent); color: #081225; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); }
+    .profile-card { position: relative; overflow: hidden; background: linear-gradient(155deg, #182744 0%, #101a30 58%, #102b35 100%); border: 1px solid rgba(140,224,207,.25); padding: 30px; border-radius: 26px; box-shadow: 0 22px 65px rgba(0,0,0,.32); }
+    .profile-card::before { content: ""; position: absolute; width: 190px; height: 190px; border: 1px solid rgba(140,224,207,.14); border-radius: 50%; right: -78px; top: -82px; box-shadow: 0 0 0 22px rgba(140,224,207,.035), 0 0 0 46px rgba(140,224,207,.025); }
+    .profile-top { display: flex; align-items: center; gap: 17px; position: relative; }
+    .monogram { width: 76px; height: 76px; flex: 0 0 76px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #081225; font-size: 1.7rem; font-weight: 900; box-shadow: 0 8px 25px rgba(115,167,255,.2); }
+    .profile-card h2 { margin: 0 0 3px; font-size: 1.35rem; }
+    .profile-card p { margin: 0; color: var(--muted); }
+    .availability { display: inline-flex; align-items: center; gap: 8px; margin: 25px 0 17px; padding: 7px 12px; border: 1px solid rgba(140,224,207,.25); border-radius: 999px; color: var(--accent2); font-size: .8rem; font-weight: 700; }
+    .availability::before { content: ""; width: 7px; height: 7px; background: var(--accent2); border-radius: 50%; box-shadow: 0 0 10px var(--accent2); }
+    .profile-label { color: #dce8ff; font-size: .83rem; text-transform: uppercase; letter-spacing: 1.4px; font-weight: 800; margin-bottom: 12px; }
+    .focus-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .focus-tags span { padding: 7px 11px; border-radius: 9px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.09); color: #dce8ff; font-size: .83rem; }
+    .profile-divider { height: 1px; background: rgba(255,255,255,.1); margin: 23px 0 17px; }
+    .profile-note { font-size: .9rem; line-height: 1.6; }
+    section { padding: 62px 0; border-top: 1px solid var(--line); }
+    .section-kicker { color: var(--accent2); text-transform: uppercase; letter-spacing: 1.7px; font-size: .75rem; font-weight: 800; }
+    h2.section-title { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 7px 0 24px; letter-spacing: -.7px; }
+    .about { max-width: 850px; color: var(--muted); font-size: 1.04rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); padding: 23px; border-radius: 17px; box-shadow: var(--shadow); }
+    .card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .meta { color: var(--accent2); font-size: .85rem; font-weight: 700; margin-bottom: 9px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag { border: 1px solid rgba(115,167,255,.25); background: rgba(115,167,255,.09); color: #dce8ff; border-radius: 999px; padding: 8px 13px; font-size: .92rem; }
+    .project { display: flex; flex-direction: column; min-height: 100%; }
+    .card .tech { color: var(--accent2); font-size: .86rem; }
+    .project .tech { margin-top: 17px; color: var(--accent2); font-size: .86rem; }
+    .project a { margin-top: 18px; color: var(--accent); font-weight: 700; }
+    .timeline { border-left: 2px solid rgba(115,167,255,.4); padding-left: 22px; margin-left: 7px; }
+    .timeline .card { margin-bottom: 15px; }
+    .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; background: linear-gradient(120deg, rgba(115,167,255,.15), rgba(140,224,207,.08)); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+    .contact-box p { color: var(--muted); margin: 5px 0 0; }
+    footer { padding: 26px 0 36px; color: var(--muted); font-size: .88rem; text-align: center; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 65px; }
+      .navlinks { gap: 12px; font-size: .82rem; }
+      .grid { grid-template-columns: 1fr; }
+      nav { align-items: flex-start; padding: 16px 0; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">KIRUBA<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a>
+        <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">M.Sc. Computer Science · Aspiring IT Professional</div>
+        <h1>Hello, I'm<br><span>Kiruba M.</span></h1>
+        <p class="lead">I am a postgraduate Computer Science student interested in building practical technology solutions. 
+          I enjoy working with Python, data, machine learning and software tools to solve real-world problems.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <div class="profile-top">
+          <div class="monogram">KM</div>
+          <div>
+            <h2>Kiruba M.</h2>
+            <p>IT Enthusiast</p>
+          </div>
+        </div>
+        <div class="availability">Open to opportunities</div>
+        <div class="profile-label">Areas of Interest</div>
+        <div class="focus-tags">
+          <span>Web Development</span>
+          <span>Data Analytics</span>
+          <span>Emerging Technologies</span>
+        </div>
+        <div class="profile-divider"></div>
+        <p class="profile-note">Curious to learn, build practical solutions, and grow through new challenges.</p>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-kicker">A little about me</div>
+        <h2 class="section-title">About Me</h2>
+        <p class="about">I am a passionate and motivated individual with a strong interest in web development and data analytics. 
+          I believe in continuous learning and staying updated with emerging technologies to enhance my technical skills. 
+          I enjoy exploring innovative ideas, developing practical projects, and solving real-world problems. 
+          I am actively seeking opportunities in the IT industry where I can apply my knowledge, gain practical experience, and grow professionally.</p>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap">
+        <div class="section-kicker">Academic background</div>
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+          <div class="card">
+            <div class="meta">POSTGRADUATE</div>
+            <h3>Master of Science in Computer Science</h3>
+            <p>Sri Krishna Arts and Science College, Coimbatore</p>
+          </div>
+          <div class="card">
+            <div class="meta">UNDERGRADUATE</div>
+            <h3>Bachelor of Science in Computer Science</h3>
+            <p>PSGR Krishnammal College for Women, Coimbatore</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-kicker">What I work with</div>
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills">
+          <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Machine Learning</span>
+          <span class="tag">Deep Learning</span><span class="tag">Data Analytics</span><span class="tag">Streamlit</span>
+          <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span>
+          <span class="tag">TensorFlow / Keras</span><span class="tag">HTML</span><span class="tag">CSS</span>
+          <span class="tag">Git &amp; GitHub</span><span class="tag">VS Code</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-kicker">Selected work</div>
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="grid">
+          <article class="card project">
+            <div class="meta">DATA ANALYTICS · MACHINE LEARNING</div>
+            <h3>Factory Reallocation &amp; Shipping Optimization Recommendation System</h3>
+            <p>A recommendation dashboard using Nassau Candy Distributor data to explore factory allocation and shipping outcomes. The project uses shipping-related features and a machine learning model to estimate shipping cost and support factory recommendations.</p>
+            <div class="tech">Python · Pandas · Scikit-learn · Streamlit · Geopy</div>
+            
+            <a href="https://github.com/mkiruba8/factory-optimizationsystem" target="_blank" rel="noopener noreferrer">Factory Optimization System → GitHub Link</a>
+          </article>
+          <article class="card project">
+            <div class="meta">DEEP LEARNING · COMPUTER VISION</div>
+            <h3>CNN-Based Waste Classification System</h3>
+            <p>An image classification project that uses a Convolutional Neural Network to classify waste images into five categories: plastic, paper, glass, metal and organic. The model is trained and evaluated using separate training and validation image sets.</p>
+            <div class="tech">Python · TensorFlow · Keras · CNN · VS Code</div>
+            <!-- TODO: add link, e.g. <a href="https://github.com/mkiruba8/YOUR-REPO" target="_blank" rel="noopener noreferrer">Waste Classification → GitHub</a> -->
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-kicker">Learning and experience</div>
+        <h2 class="section-title">Experience &amp; Development</h2>
+        <div class="grid">
+          <div class="card">
+            <div class="meta">INTERNSHIP · MOBILE DEVELOPER</div>
+            <h3>Xyno Technologies</h3>
+            <p><strong>Currency Detector for Visually Impaired</strong></p>
+            <p>Developed an Android-based mobile application to help visually impaired individuals identify Indian currency denominations independently. 
+             Implemented voice commands, camera-based currency recognition, Speech-to-Text, and Text-to-Speech functionalities to provide audio feedback to users.</p>
+            <p class="tech" style="margin-top:12px">Technologies: Java, XML, SQLite, Android Studio</p>
+          </div>
+          <div class="card">
+            <div class="meta">INTERNSHIP · DATA ANALYST</div>
+            <h3>Zeno Talent</h3>
+            <p><strong>Factory Reallocation &amp; Shipping Optimization System</strong></p>
+            <p>Worked on developing a Python-based analytics and machine learning system to improve factory allocation and shipping cost prediction for Nassau Candy Distributor.</p>
+            <p class="tech" style="margin-top:12px">Technologies: Python, Streamlit, Pandas, NumPy, Scikit-learn, Geopy, Matplotlib, Machine Learning</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="wrap">
+        <div class="section-kicker">Continuous learning</div>
+        <h2 class="section-title">Certifications</h2>
+        <div class="card">
+          <h3>Deep Learning Specialization</h3>
+          <p> Successfully completed the Deep Learning Specialization through Coursera, gaining knowledge of deep learning concepts, neural networks, and their practical applications.</p>
+          <br>
+          <h3>Google Prompting Essentials Specialization</h3>
+          <p>Successfully completed the Google Prompting Essentials Specialization, gaining practical knowledge of prompt engineering, generative AI, effective prompting techniques, and AI-powered problem-solving.</p>
+          <br>
+          <h3>Google Data Analytics Professional Certificate</h3>
+          <p>Successfully completed the Google Data Analytics Professional Certificate, developing knowledge of data analysis, data visualization, data-driven decision-making, and analytical problem-solving techniques.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-kicker">Let's connect</div>
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-box">
+          <div><h3 style="margin:0">Have an opportunity or project in mind?</h3><p>I'd be happy to connect and learn more.</p></div>
+          <div class="actions" style="margin:0">
+            <a class="btn primary" href="mailto:kiruba.amm@gmail.com">Email me</a>
+            <a class="btn" href="https://www.linkedin.com/in/kiruba-m-76898733b" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/mkiruba8" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> Kiruba M. · Personal Portfolio</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
