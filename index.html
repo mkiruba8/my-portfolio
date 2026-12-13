@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kiruba M. — M.Sc. Computer Science portfolio showcasing IT skills and projects.">
+  <meta name="description" content="Kiruba M. — IT portfolio showcasing technical skills, projects, internships and certifications.">
   <title>Kiruba M. | IT Portfolio</title>
   <style>
     :root {
@@ -35,7 +35,7 @@
     .profile-card { position: relative; overflow: hidden; background: linear-gradient(155deg, #182744 0%, #101a30 58%, #102b35 100%); border: 1px solid rgba(140,224,207,.25); padding: 30px; border-radius: 26px; box-shadow: 0 22px 65px rgba(0,0,0,.32); }
     .profile-card::before { content: ""; position: absolute; width: 190px; height: 190px; border: 1px solid rgba(140,224,207,.14); border-radius: 50%; right: -78px; top: -82px; box-shadow: 0 0 0 22px rgba(140,224,207,.035), 0 0 0 46px rgba(140,224,207,.025); }
     .profile-top { display: flex; align-items: center; gap: 17px; position: relative; }
-    .monogram { width: 76px; height: 76px; flex: 0 0 76px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #081225; font-size: 1.7rem; font-weight: 900; box-shadow: 0 8px 25px rgba(115,167,255,.2); }
+    .monogram { width: 76px; height: 76px; flex: 0 0 76px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #081225; font-family: Georgia, "Times New Roman", serif; font-size: 1.8rem; font-style: italic; font-weight: 900; letter-spacing: -2px; box-shadow: 0 8px 25px rgba(115,167,255,.2); }
     .profile-card h2 { margin: 0 0 3px; font-size: 1.35rem; }
     .profile-card p { margin: 0; color: var(--muted); }
     .availability { display: inline-flex; align-items: center; gap: 8px; margin: 25px 0 17px; padding: 7px 12px; border: 1px solid rgba(140,224,207,.25); border-radius: 999px; color: var(--accent2); font-size: .8rem; font-weight: 700; }
@@ -66,10 +66,26 @@
     .contact-box p { color: var(--muted); margin: 5px 0 0; }
     footer { padding: 26px 0 36px; color: var(--muted); font-size: .88rem; text-align: center; }
     @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; padding-top: 65px; }
-      .navlinks { gap: 12px; font-size: .82rem; }
+      .hero { grid-template-columns: 1fr; padding-top: 65px; gap: 28px; }
+      .navlinks { gap: 10px 14px; font-size: .84rem; }
       .grid { grid-template-columns: 1fr; }
-      nav { align-items: flex-start; padding: 16px 0; flex-direction: column; }
+      nav { align-items: flex-start; padding: 14px 0; flex-direction: column; gap: 10px; }
+      section { padding: 48px 0; }
+      .profile-card { padding: 24px; }
+      .contact-box { padding: 22px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 28px, 1080px); }
+      .hero { padding: 48px 0 42px; }
+      h1 { font-size: clamp(2.45rem, 13vw, 3.4rem); }
+      .lead { font-size: 1rem; }
+      .navlinks { width: 100%; gap: 8px 12px; font-size: .8rem; }
+      .profile-top { gap: 12px; }
+      .monogram { width: 64px; height: 64px; flex-basis: 64px; font-size: 1.55rem; }
+      .card { padding: 19px; }
+      .actions { gap: 9px; }
+      .btn { padding: 10px 14px; font-size: .9rem; }
+      .timeline { padding-left: 16px; }
     }
   </style>
 </head>
@@ -87,10 +103,9 @@
   <main>
     <div class="wrap hero" id="home">
       <div>
-        <div class="eyebrow">M.Sc. Computer Science · Aspiring IT Professional</div>
+        <div class="eyebrow">Aspiring IT Professional · Continuous Learner</div>
         <h1>Hello, I'm<br><span>Kiruba M.</span></h1>
-        <p class="lead">I am a postgraduate Computer Science student interested in building practical technology solutions. 
-          I enjoy working with Python, data, machine learning and software tools to solve real-world problems.</p>
+        <p class="lead">I am a passionate and motivated individual interested in building practical technology solutions. I enjoy working with Python, data analytics, machine learning and software tools to solve real-world problems.</p>
         <div class="actions">
           <a class="btn primary" href="#projects">Explore my projects</a>
           <a class="btn" href="#contact">Get in touch</a>
@@ -133,7 +148,7 @@
         <h2 class="section-title">Education</h2>
         <div class="timeline">
           <div class="card">
-            <div class="meta">POSTGRADUATE</div>
+            <div class="meta">MASTER’S DEGREE</div>
             <h3>Master of Science in Computer Science</h3>
             <p>Sri Krishna Arts and Science College, Coimbatore</p>
           </div>
